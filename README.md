@@ -1,69 +1,127 @@
-# ESP32 Wi-Fi Network Scanner
+# ESP32 Smart Biometric Attendance and Time Tracking System
 
 ## Project Overview
-The ESP32 Wi-Fi Network Scanner is a simple wireless network scanning project developed using the ESP32 microcontroller. It detects nearby Wi-Fi networks and displays their network names (SSID), signal strength (RSSI), and security status through the Serial Monitor.
 
-This project demonstrates the built-in Wi-Fi capabilities of ESP32 and provides a basic understanding of wireless network discovery.
+The Smart Biometric Attendance and Time Tracking System is an IoT-based attendance management solution developed using the ESP32 microcontroller and R307 fingerprint sensor.
 
-## Hardware Requirements
-- ESP32 DevKit V1
+The system identifies individuals through fingerprint authentication and automatically records their attendance details in Google Sheets. It maintains each person's name, date, check-in time (IN), check-out time (OUT), and total working duration.
 
-## Software Requirements
-- Arduino IDE
-- Wokwi ESP32 Simulator
-- ESP32 Wi-Fi Library
+The project aims to make attendance management more secure, accurate, automated, and efficient by reducing manual attendance recording.
 
 ## Features
-- Scans nearby Wi-Fi networks.
-- Detects available network names (SSID).
-- Displays Wi-Fi signal strength (RSSI).
-- Identifies network security status.
-- Automatically repeats scanning every 5 seconds.
-- Displays results through the Serial Monitor.
+
+- Fingerprint-based biometric authentication.
+- Individual identification using the R307 fingerprint sensor.
+- Real-time attendance status displayed on an OLED screen.
+- Automatic check-in (IN) and check-out (OUT) recording.
+- Automatic calculation of attendance duration.
+- Online attendance storage using Google Sheets.
+- ESP32-based Wi-Fi connectivity.
+- Centralized attendance record management.
+
+## Hardware Requirements
+
+| Component | Purpose |
+|---|---|
+| ESP32 DevKit V1 | Main microcontroller |
+| R307 Fingerprint Sensor | Biometric identification |
+| 0.96-inch OLED Display | Displays attendance information |
+| Connecting Wires | Hardware connections |
+| USB Power Supply | Power source |
+
+## Software and Technologies
+
+- Arduino IDE
+- Embedded C / C++
+- ESP32 Wi-Fi
+- Adafruit SSD1306 Library
+- Adafruit GFX Library
+- Google Sheets
+- Google Apps Script
+- Wokwi Simulator
 
 ## Working Principle
-1. ESP32 initializes its built-in Wi-Fi module.
-2. It enters Station Mode (WIFI_STA).
-3. The Wi-Fi scanner searches for nearby wireless networks.
-4. It retrieves the SSID, RSSI, and encryption information.
-5. The results are displayed in the Serial Monitor.
-6. The scanning process repeats every 5 seconds.
 
-## Wokwi Simulation
-**Simulation Link:** https://wokwi.com/projects/305569599398609473
+1. The ESP32 initializes the fingerprint sensor and OLED display.
+2. The user places their finger on the R307 fingerprint sensor.
+3. The fingerprint is matched with the registered fingerprint database.
+4. After successful identification, the person's name is retrieved.
+5. The system records the check-in (IN) or check-out (OUT) time.
+6. The total attendance duration is calculated.
+7. Attendance information is transmitted through Wi-Fi.
+8. Google Apps Script processes the data and stores it in Google Sheets.
+9. The OLED display shows the attendance confirmation.
 
-## Expected Serial Monitor Output
+## Attendance Data Management
+
+The system stores the following information in Google Sheets:
+
+| Field | Description |
+|---|---|
+| Person Name | Identified person's name |
+| Date | Attendance date |
+| Check-In | Entry time |
+| Check-Out | Exit time |
+| Duration | Total time between IN and OUT |
+
+## System Architecture
+
 ```text
-Initializing WiFi...
-Setup done!
-Scanning...
-Scan done!
-
-3 networks found
-1: WiFi_Network (-45)*
-2: Guest_WiFi (-65)
-3: Home_Network (-72)*
-
-Scanning...
+R307 Fingerprint Sensor
+          |
+          v
+     ESP32 Controller
+          |
+     +----+----+
+     |         |
+     v         v
+ OLED Display  Wi-Fi
+                 |
+                 v
+          Google Apps Script
+                 |
+                 v
+            Google Sheets
+                 |
+                 v
+       Attendance Records
 ```
 
-*Note: Network names and signal strengths above are illustrative.*
+## Wokwi Simulation
+
+The Wokwi simulation can be used to demonstrate the ESP32, OLED display, and simulated attendance operations.
+
+Simulation: Add your Wokwi project link here.
+
+**Note:** The physical R307 fingerprint sensor is not natively simulated in this prototype. Push buttons can be used to simulate fingerprint identification.
 
 ## Applications
-- Basic wireless network discovery.
-- Learning ESP32 Wi-Fi functionality.
-- IoT development and experimentation.
-- Understanding wireless signal strength.
 
-## Future Improvements
-- Display detected networks on an OLED screen.
-- Add a Wi-Fi signal strength indicator.
-- Create a web-based monitoring dashboard.
-- Store scanned network information for analysis.
+- Colleges and educational institutions.
+- Offices and workplaces.
+- Industrial attendance management.
+- Laboratories and research centres.
+- Employee working-hour tracking.
+
+## Future Enhancements
+
+- Real-time attendance dashboard.
+- Admin authentication and management.
+- Attendance report generation.
+- Monthly attendance analysis.
+- Multiple-user management.
+- Cloud-based data visualization.
 
 ## Author
-**Ashok Kumar S**  
+
+**Ashok Kumar S**
+
 Electronics and Communication Engineering
 
+## Project Category
+
+Embedded Systems | Internet of Things (IoT) | Biometric Authentication | Smart Automation
+
 ## License
-This project is intended for educational and learning purposes.
+
+This project is developed for educational and learning purposes.
